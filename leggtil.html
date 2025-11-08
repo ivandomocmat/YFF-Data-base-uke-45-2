@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Legg til utstyr</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+  <h1>Legg til nytt utstyr</h1>
+  <form method="post">
+    <label>Navn:</label><input name="navn"><br>
+    <label>Antall:</label><input name="antall" type="number"><br>
+    <label>Tilstand:</label><input name="tilstand"><br>
+    <label>Lånt av:</label><input name="lånt_av"><br>
+    <label>Dato utlånt:</label><input name="dato_utlånt"><br>
+    <button type="submit">Lagre</button>
+  </form>
+  <div class="container">
+    <a href="/">Tilbake til utstyrsliste</a>
+  </div>
+
+
+</body>
+</html>

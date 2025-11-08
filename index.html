@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Utstyrsliste</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+
+  <h1>Utlånssystem</h1>
+  <table border="1">
+    <tr>
+      <th>ID</th>
+      <th>Navn</th>
+      <th>Antall</th>
+      <th>Tilstand</th>
+      <th>Lånt_av</th>
+      <th>Dato_utlånt</th>
+    </tr>
+    {% for vare in varer %}
+    <tr>
+      <td>{{ vare['id'] }}</td>
+      <td>{{ vare['navn'] }}</td>
+      <td>{{ vare['antall'] }}</td>
+      <td>{{ vare['tilstand'] }}</td>
+      <td>{{ vare['lånt_av'] }}</td>
+      <td>{{ vare['dato_utlånt'] }}</td>
+    </tr>
+
+    {% endfor %}
+  </table>
+
+  
+<div class="button-group">
+  <a href="/leggtil" class="button">Legg til ny vare</a>
+  <a href="/skjema" class="button">Registrer utlån / innlevering</a>
+</div>
+
+
+</body>
+</html>

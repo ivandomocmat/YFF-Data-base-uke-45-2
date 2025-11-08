@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Registrer utlån / innlevering</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+  <h1>Registrer utlån / innlevering</h1>
+
+  <form method="post" class="loan-form">
+    <label for="vare_id">Velg utstyr:</label>
+    <select name="vare_id" id="vare_id" required>
+      <option value="">-- Velg en vare --</option>
+      {% for vare in varer %}
+        <option value="{{ vare['id'] }}">{{ vare['navn'] }} (Tilstand: {{ vare['tilstand'] }})</option>
+      {% endfor %}
+    </select><br>
+
+    <label for="handling">Handling:</label>
+    <select name="handling" id="handling" required>
+      <option value="utlån">Utlån</option>
+      <option value="innlevering">Innlevering</option>
+    </select><br>
+
+    <label for="lånt_av">Lånt av (navn):</label>
+    <input type="text" id="lånt_av" name="lånt_av" placeholder="Navn på person" required><br>
+
+    <label for="dato_utlånt">Dato:</label>
+    <input type="date" id="dato_utlånt" name="dato_utlånt" required><br>
+
+    <button type="submit">Registrer</button>
+  </form>
+
+  <div class="container">
+    <a href="/">Tilbake til utstyrsliste</a>
+  </div>
+
+</body>
+</html>
